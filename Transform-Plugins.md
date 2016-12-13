@@ -4,21 +4,18 @@ Ts2Js supports Typescript source file transform plugins. Transform plugins suppl
 
 ## API
 ```
-import * as ts from "typescript";
-import { TransformContext } from "./TransformContext";
-import { TransformPlugin } from "./TransformPlugin";
+interface TransformContext {
+        getHost(): ts.CompilerHost;
+        getProgram(): ts.Program;
 
-export class IdentityTransform implements TransformPlugin {
-
-    public transform( context: TransformContext ) {
-
-        function transformImpl( sourceFile: ts.SourceFile) {
-            return sourceFile;
-        }
-
-        return transformImpl;
+        onPostEmit?: ( emitResult: CompilerOutput ) => void;
     }
-}
+
+    type Transform = ( context: TransformContext ) => ( node: ts.SourceFile ) => ts.SourceFile;
+
+    interface TransformPlugin {
+        transform: Transform;
+    }
 ```
 ## A Simple Identity Transform
 ```

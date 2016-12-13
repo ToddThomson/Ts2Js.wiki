@@ -1,4 +1,4 @@
-ts2js exposes a Compiler class and several direct compile functions.
+ts2js exposes a Compiler class and compile helper functions.
  
 ```
     interface CompilerFile {

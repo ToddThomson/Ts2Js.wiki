@@ -1,5 +1,5 @@
 # ts2js
-ts2js is a simple, fast, extendable Typescript compiler.
+> ts2js is a simple, fast, extendable Typescript compiler.
 
 ## Top Features
 * Extendable through transform plugins
